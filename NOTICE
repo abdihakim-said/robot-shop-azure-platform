@@ -1,0 +1,9 @@
+robot-shop-azure-platform
+
+This repository contains the Stan's Robot Shop sample application,
+originally published by Instana (now part of IBM) at
+https://github.com/instana/robot-shop under the Apache License 2.0.
+
+Azure platform work (Terraform, AKS, Argo CD, Helm values, CI/CD and
+documentation) was added by Abdihakim Said. The application code remains
+under its original Apache License 2.0; see LICENSE.
