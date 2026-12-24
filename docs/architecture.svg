@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 672" role="img" aria-label="robot-shop-azure-platform · GitOps + DevSecOps on AKS">
+<defs>
+<radialGradient id="g1" cx=".15" cy=".1" r=".7"><stop offset="0" stop-color="#1E3A8A" stop-opacity=".45"/><stop offset="1" stop-color="#1E3A8A" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".9" cy=".95" r=".6"><stop offset="0" stop-color="#6D28D9" stop-opacity=".35"/><stop offset="1" stop-color="#6D28D9" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1B2540" stroke-width=".6"/></pattern>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111A33"/><stop offset="1" stop-color="#0A1124"/></linearGradient>
+
+<marker id="m-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38BDF8"/></marker>
+<marker id="m-gate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker>
+<marker id="m-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FB923C"/></marker>
+<marker id="m-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+</defs>
+<style>
+.t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;} .m{font-family:'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;}
+.base{fill:none;stroke:#2A3756;stroke-width:1.6}
+.fl{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 15;animation:f 1.4s linear infinite}
+.fl.d{animation-duration:2.4s}
+@keyframes f{to{stroke-dashoffset:-18}}
+.pulse{animation:p 3.2s ease-in-out infinite} @keyframes p{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.fl,.pulse{animation:none}}
+</style>
+<rect width="1200" height="672" fill="#060A17"/><rect width="1200" height="672" fill="url(#grid)" opacity=".55"/><rect width="1200" height="672" fill="url(#g1)"/><rect width="1200" height="672" fill="url(#g2)"/>
+<text class="m" x="26" y="654" font-size="11" fill="#4B5B7C" letter-spacing="1.5">ROBOT-SHOP-AZURE-PLATFORM · GITOPS + DEVSECOPS ON AKS</text>
+<text class="m" x="1174" y="654" font-size="11" fill="#4B5B7C" letter-spacing="1.5" text-anchor="end">HUMANLAYER AI</text>
+<rect x="430" y="40" width="745" height="290" rx="18" fill="rgba(56,189,248,0.035)" stroke="rgba(56,189,248,0.38)" stroke-width="1.2"/>
+<rect x="446" y="31" width="99.4" height="18" rx="9" fill="#060A17" stroke="rgba(56,189,248,0.45)"/>
+<text class="m" x="455" y="44" font-size="10.5" font-weight="600" letter-spacing=".8" fill="rgba(56,189,248,0.95)">AKS CLUSTER</text>
+<rect x="26" y="470" width="390" height="150" rx="18" fill="rgba(129,140,248,0.035)" stroke="rgba(129,140,248,0.38)" stroke-width="1.2"/>
+<rect x="42" y="461" width="158.6" height="18" rx="9" fill="#060A17" stroke="rgba(129,140,248,0.45)"/>
+<text class="m" x="51" y="474" font-size="10.5" font-weight="600" letter-spacing=".8" fill="rgba(129,140,248,0.95)">CI · GITHUB ACTIONS</text>
+<path class="base" d="M120.0 432.0 Q120.0 474.0 120.0 516.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M120.0 432.0 Q120.0 474.0 120.0 516.0" stroke="#38BDF8"/>
+<path class="base" d="M211.0 548.0 Q219.0 548.0 222.0 548.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M211.0 548.0 Q219.0 548.0 222.0 548.0" stroke="#38BDF8"/>
+<path class="base" d="M378.5 516.0 Q439.0 484.0 499.5 452.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M378.5 516.0 Q439.0 484.0 499.5 452.0" stroke="#38BDF8"/>
+<path class="base" d="M414.0 525.0 Q564.0 489.2 716.8 548.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M414.0 525.0 Q564.0 489.2 716.8 548.0" stroke="#38BDF8"/>
+<path class="base" d="M560.0 388.0 Q560.0 337.5 560.0 287.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M560.0 388.0 Q560.0 337.5 560.0 287.0" stroke="#38BDF8"/>
+<path class="base" d="M658.0 255.0 Q680.0 255.0 709.0 255.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M658.0 255.0 Q680.0 255.0 709.0 255.0" stroke="#38BDF8"/>
+<path class="base" d="M651.0 115.0 Q680.0 115.0 709.0 115.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M651.0 115.0 Q680.0 115.0 709.0 115.0" stroke="#38BDF8"/>
+<path class="base" d="M800.0 147.0 Q800.0 185.0 800.0 223.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M800.0 147.0 Q800.0 185.0 800.0 223.0" stroke="#38BDF8"/>
+<path class="base" d="M800.0 388.0 Q800.0 337.5 800.0 287.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M800.0 388.0 Q800.0 337.5 800.0 287.0" stroke="#38BDF8"/>
+<path class="base" d="M823.6 548.0 Q920.0 417.5 823.6 287.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M823.6 548.0 Q920.0 417.5 823.6 287.0" stroke="#38BDF8"/>
+<path class="base" d="M608.0 548.0 Q680.0 500.0 752.0 452.0" stroke-dasharray="5 6" marker-end="url(#m-muted)"/>
+<path class="fl d" d="M608.0 548.0 Q680.0 500.0 752.0 452.0" stroke="#64748B"/>
+<path class="base" d="M661.0 580.0 Q680.0 580.0 709.0 580.0" stroke-dasharray="5 6" marker-end="url(#m-muted)"/>
+<path class="fl d" d="M661.0 580.0 Q680.0 580.0 709.0 580.0" stroke="#64748B"/>
+<path class="base" d="M891.0 255.0 Q925.0 255.0 959.0 255.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M891.0 255.0 Q925.0 255.0 959.0 255.0" stroke="#38BDF8"/>
+<path class="base" d="M1050.0 223.0 Q1050.0 185.0 1050.0 147.0" marker-end="url(#m-flow)"/>
+<path class="fl" d="M1050.0 223.0 Q1050.0 185.0 1050.0 147.0" stroke="#38BDF8"/>
+<rect class="pulse" x="468.0" y="82.0" width="184" height="66" rx="16" fill="none" stroke="rgba(52,211,153,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="472.0" y="86.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(52,211,153,0.6)" stroke-width="1.3"/>
+<rect x="473.0" y="87.0" width="174" height="1.4" rx=".7" fill="rgba(52,211,153,0.5)"/>
+<rect x="482.0" y="98.0" width="34" height="34" rx="10" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.55)"/>
+<text class="m" x="499.0" y="119.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(52,211,153,1.0)">CM</text>
+<text class="t" x="526.0" y="112.0" font-size="13.5" font-weight="650" fill="#F1F5F9">cert-manager</text>
+<text class="m" x="526.0" y="128.0" font-size="10" fill="#8494AB">Let's Encrypt</text>
+<rect class="pulse" x="708.0" y="82.0" width="184" height="66" rx="16" fill="none" stroke="rgba(129,140,248,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="712.0" y="86.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(129,140,248,0.6)" stroke-width="1.3"/>
+<rect x="713.0" y="87.0" width="174" height="1.4" rx=".7" fill="rgba(129,140,248,0.5)"/>
+<rect x="722.0" y="98.0" width="34" height="34" rx="10" fill="rgba(129,140,248,0.14)" stroke="rgba(129,140,248,0.55)"/>
+<text class="m" x="739.0" y="119.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(129,140,248,1.0)">NX</text>
+<text class="t" x="766.0" y="112.0" font-size="13.5" font-weight="650" fill="#F1F5F9">NGINX ingress</text>
+<text class="m" x="766.0" y="128.0" font-size="10" fill="#8494AB">+ NetworkPolicies</text>
+<rect class="pulse" x="958.0" y="82.0" width="184" height="66" rx="16" fill="none" stroke="rgba(45,212,191,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="962.0" y="86.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(45,212,191,0.6)" stroke-width="1.3"/>
+<rect x="963.0" y="87.0" width="174" height="1.4" rx=".7" fill="rgba(45,212,191,0.5)"/>
+<rect x="972.0" y="98.0" width="34" height="34" rx="10" fill="rgba(45,212,191,0.14)" stroke="rgba(45,212,191,0.55)"/>
+<text class="m" x="989.0" y="119.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(45,212,191,1.0)">GF</text>
+<text class="t" x="1016.0" y="112.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Grafana</text>
+<text class="m" x="1016.0" y="128.0" font-size="10" fill="#8494AB">dashboards</text>
+<rect class="pulse" x="461.0" y="222.0" width="198" height="66" rx="16" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="465.0" y="226.0" width="190" height="58" rx="13" fill="url(#card)" stroke="rgba(56,189,248,0.6)" stroke-width="1.3"/>
+<rect x="466.0" y="227.0" width="188" height="1.4" rx=".7" fill="rgba(56,189,248,0.5)"/>
+<rect x="475.0" y="238.0" width="34" height="34" rx="10" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.55)"/>
+<text class="m" x="492.0" y="259.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(56,189,248,1.0)">AR</text>
+<text class="t" x="519.0" y="252.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Argo CD</text>
+<text class="m" x="519.0" y="268.0" font-size="10" fill="#8494AB">auto dev · manual prod</text>
+<rect class="pulse" x="708.0" y="222.0" width="184" height="66" rx="16" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="712.0" y="226.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(56,189,248,0.6)" stroke-width="1.3"/>
+<rect x="713.0" y="227.0" width="174" height="1.4" rx=".7" fill="rgba(56,189,248,0.5)"/>
+<rect x="722.0" y="238.0" width="34" height="34" rx="10" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.55)"/>
+<text class="m" x="739.0" y="259.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(56,189,248,1.0)">RS</text>
+<text class="t" x="766.0" y="252.0" font-size="13.5" font-weight="650" fill="#F1F5F9">robot-shop</text>
+<text class="m" x="766.0" y="268.0" font-size="10" fill="#8494AB">12 services</text>
+<rect class="pulse" x="958.0" y="222.0" width="184" height="66" rx="16" fill="none" stroke="rgba(45,212,191,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="962.0" y="226.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(45,212,191,0.6)" stroke-width="1.3"/>
+<rect x="963.0" y="227.0" width="174" height="1.4" rx=".7" fill="rgba(45,212,191,0.5)"/>
+<rect x="972.0" y="238.0" width="34" height="34" rx="10" fill="rgba(45,212,191,0.14)" stroke="rgba(45,212,191,0.55)"/>
+<text class="m" x="989.0" y="259.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(45,212,191,1.0)">PR</text>
+<text class="t" x="1016.0" y="252.0" font-size="13.5" font-weight="650" fill="#F1F5F9">SLO alerts</text>
+<text class="m" x="1016.0" y="268.0" font-size="10" fill="#8494AB">Prometheus</text>
+<rect class="pulse" x="28.0" y="367.0" width="184" height="66" rx="16" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="32.0" y="371.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(148,163,184,0.6)" stroke-width="1.3"/>
+<rect x="33.0" y="372.0" width="174" height="1.4" rx=".7" fill="rgba(148,163,184,0.5)"/>
+<rect x="42.0" y="383.0" width="34" height="34" rx="10" fill="rgba(148,163,184,0.14)" stroke="rgba(148,163,184,0.55)"/>
+<text class="m" x="59.0" y="405.4" font-size="15" font-weight="700" text-anchor="middle" fill="rgba(148,163,184,1.0)">U</text>
+<text class="t" x="86.0" y="405.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Developer push</text>
+<rect class="pulse" x="28.0" y="515.0" width="184" height="66" rx="16" fill="none" stroke="rgba(129,140,248,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="32.0" y="519.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(129,140,248,0.6)" stroke-width="1.3"/>
+<rect x="33.0" y="520.0" width="174" height="1.4" rx=".7" fill="rgba(129,140,248,0.5)"/>
+<rect x="42.0" y="531.0" width="34" height="34" rx="10" fill="rgba(129,140,248,0.14)" stroke="rgba(129,140,248,0.55)"/>
+<text class="m" x="59.0" y="552.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(129,140,248,1.0)">GA</text>
+<text class="t" x="86.0" y="545.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Changed services</text>
+<text class="m" x="86.0" y="561.0" font-size="10" fill="#8494AB">matrix build</text>
+<rect class="pulse" x="221.0" y="515.0" width="194" height="66" rx="16" fill="none" stroke="rgba(248,113,113,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="225.0" y="519.0" width="186" height="58" rx="13" fill="url(#card)" stroke="rgba(248,113,113,0.6)" stroke-width="1.3"/>
+<rect x="226.0" y="520.0" width="184" height="1.4" rx=".7" fill="rgba(248,113,113,0.5)"/>
+<rect x="235.0" y="531.0" width="34" height="34" rx="10" fill="rgba(248,113,113,0.14)" stroke="rgba(248,113,113,0.55)"/>
+<text class="m" x="252.0" y="553.4" font-size="15" font-weight="700" text-anchor="middle" fill="rgba(248,113,113,1.0)">✓</text>
+<text class="t" x="279.0" y="545.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Security gate</text>
+<text class="m" x="279.0" y="561.0" font-size="10" fill="#8494AB">Trivy: CRITICAL fails</text>
+<rect class="pulse" x="468.0" y="387.0" width="184" height="66" rx="16" fill="none" stroke="rgba(251,146,60,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="472.0" y="391.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(251,146,60,0.6)" stroke-width="1.3"/>
+<rect x="473.0" y="392.0" width="174" height="1.4" rx=".7" fill="rgba(251,146,60,0.5)"/>
+<rect x="482.0" y="403.0" width="34" height="34" rx="10" fill="rgba(251,146,60,0.14)" stroke="rgba(251,146,60,0.55)"/>
+<text class="m" x="499.0" y="425.4" font-size="15" font-weight="700" text-anchor="middle" fill="rgba(251,146,60,1.0)">⎇</text>
+<text class="t" x="526.0" y="417.0" font-size="13.5" font-weight="650" fill="#F1F5F9">helm-charts</text>
+<text class="m" x="526.0" y="433.0" font-size="10" fill="#8494AB">values-dev.yaml</text>
+<rect class="pulse" x="708.0" y="387.0" width="184" height="66" rx="16" fill="none" stroke="rgba(248,113,113,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="712.0" y="391.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(248,113,113,0.6)" stroke-width="1.3"/>
+<rect x="713.0" y="392.0" width="174" height="1.4" rx=".7" fill="rgba(248,113,113,0.5)"/>
+<rect x="722.0" y="403.0" width="34" height="34" rx="10" fill="rgba(248,113,113,0.14)" stroke="rgba(248,113,113,0.55)"/>
+<text class="m" x="739.0" y="424.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(248,113,113,1.0)">KV</text>
+<text class="t" x="766.0" y="417.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Key Vault</text>
+<text class="m" x="766.0" y="433.0" font-size="10" fill="#8494AB">Secrets Store CSI</text>
+<rect class="pulse" x="458.0" y="547.0" width="204" height="66" rx="16" fill="none" stroke="rgba(129,140,248,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="462.0" y="551.0" width="196" height="58" rx="13" fill="url(#card)" stroke="rgba(129,140,248,0.6)" stroke-width="1.3"/>
+<rect x="463.0" y="552.0" width="194" height="1.4" rx=".7" fill="rgba(129,140,248,0.5)"/>
+<rect x="472.0" y="563.0" width="34" height="34" rx="10" fill="rgba(129,140,248,0.14)" stroke="rgba(129,140,248,0.55)"/>
+<text class="m" x="489.0" y="584.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(129,140,248,1.0)">TF</text>
+<text class="t" x="516.0" y="577.0" font-size="13.5" font-weight="650" fill="#F1F5F9">Terraform</text>
+<text class="m" x="516.0" y="593.0" font-size="10" fill="#8494AB">bootstrap · shared · envs</text>
+<rect class="pulse" x="708.0" y="547.0" width="184" height="66" rx="16" fill="none" stroke="rgba(96,165,250,0.22)" stroke-width="6" filter="url(#glow)"/>
+<rect x="712.0" y="551.0" width="176" height="58" rx="13" fill="url(#card)" stroke="rgba(96,165,250,0.6)" stroke-width="1.3"/>
+<rect x="713.0" y="552.0" width="174" height="1.4" rx=".7" fill="rgba(96,165,250,0.5)"/>
+<rect x="722.0" y="563.0" width="34" height="34" rx="10" fill="rgba(96,165,250,0.14)" stroke="rgba(96,165,250,0.55)"/>
+<text class="m" x="739.0" y="584.3" font-size="12" font-weight="700" text-anchor="middle" fill="rgba(96,165,250,1.0)">CR</text>
+<text class="t" x="766.0" y="577.0" font-size="13.5" font-weight="650" fill="#F1F5F9">ACR</text>
+<text class="m" x="766.0" y="593.0" font-size="10" fill="#8494AB">v&lt;date&gt;-&lt;sha&gt;</text>
+<rect x="400.5" y="474.0" width="77.0" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="439.0" y="487.6" font-size="10" text-anchor="middle" fill="#38BDF8">commit tag</text>
+<rect x="526.2" y="502.8" width="77.0" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="564.7" y="516.4" font-size="10" text-anchor="middle" fill="#38BDF8">push image</text>
+<rect x="540.4" y="327.5" width="39.2" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="560.0" y="341.1" font-size="10" text-anchor="middle" fill="#38BDF8">sync</text>
+<rect x="752.0" y="327.5" width="95.9" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="800.0" y="341.1" font-size="10" text-anchor="middle" fill="#38BDF8">mount secrets</text>
+<rect x="852.2" y="407.5" width="39.2" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="871.8" y="421.1" font-size="10" text-anchor="middle" fill="#38BDF8">pull</text>
+<rect x="899.1" y="245.0" width="51.8" height="19" rx="9.5" fill="#0A1124" stroke="#38BDF8" stroke-opacity=".45"/>
+<text class="m" x="925.0" y="258.6" font-size="10" text-anchor="middle" fill="#38BDF8">scrape</text>
+</svg>

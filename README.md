@@ -1,52 +1,27 @@
-# Robot Shop on Azure AKS: GitOps + DevSecOps Platform
+# Robot Shop on Azure AKS: GitOps and DevSecOps platform
+
+**A platform for a 12-service, five-language app on AKS where every change is scanned, every deploy is a Git commit, secrets never touch the repo, and SLO breaches page someone.**
 
 [![validate](https://github.com/abdihakim-said/robot-shop-azure-platform/actions/workflows/validate.yml/badge.svg)](https://github.com/abdihakim-said/robot-shop-azure-platform/actions/workflows/validate.yml)
 [![infrastructure](https://github.com/abdihakim-said/robot-shop-azure-platform/actions/workflows/infrastructure.yml/badge.svg?branch=main)](https://github.com/abdihakim-said/robot-shop-azure-platform/actions/workflows/infrastructure.yml)
 
-A production-style platform for a 12-service polyglot application on Azure Kubernetes Service. It covers layered Terraform, a build-once/promote-by-Git pipeline with security gates, ArgoCD, Key Vault-backed secrets, and Prometheus/Grafana SLO alerting.
+![Architecture: GitHub Actions builds changed services behind a Trivy gate, commits the tag to Git, Argo CD syncs to AKS; Key Vault secrets via CSI; Prometheus SLO alerts](docs/architecture.svg)
 
-> The application is the open-source [Stan's Robot Shop](https://github.com/instana/robot-shop) by Instana; I did not write the app. **I built everything around it**: infrastructure, pipelines, Helm charts, GitOps, secrets, networking and observability.
+<sub>Earlier diagrams: [animated walkthrough](docs/images/architecture-flow.gif) · [static PNG](docs/images/architecture.png) · [app running on AKS](images/robot-shop-platform.png)</sub>
 
-![Robot Shop running on AKS](images/robot-shop-platform.png)
+> **Who wrote what.** The application is the open-source [Stan's Robot Shop](https://github.com/instana/robot-shop) by Instana (Apache-2.0); I didn't write the app. **I built the platform around it**: Terraform, pipelines, Helm charts, GitOps, secrets, networking and observability. This is a lab environment: dev was deployed and run, then torn down for cost.
 
----
+## Why this exists
 
-## 1. Problem
+A microservices app in five languages (Node.js, Java, Python, Go, PHP) with MySQL, MongoDB, Redis and RabbitMQ is a realistic stand-in for what most product teams run. The question this repo answers: **how do you give a team like that a platform where every change is scanned, every deploy is a Git commit, secrets never touch the repo, and you can tell when a service is breaking its SLO?**
 
-A microservices app written in five languages (Node.js, Java, Python, Go, PHP), with MySQL, MongoDB, Redis and RabbitMQ, is a realistic stand-in for what most teams run. The question this repo answers: **how do you give a team like that a platform where every change is scanned, every deploy is a Git commit, secrets never touch the repo, and you can tell when a service is breaking its SLO?**
+## How it works
 
-## 2. Architecture
-
-![Architecture walkthrough: CI scanning, ACR, GitOps with ArgoCD, Key Vault secrets, SLO alerting](docs/images/architecture-flow.gif)
-
-<sub>Static diagram: [docs/images/architecture.png](docs/images/architecture.png)</sub>
-
-```mermaid
-flowchart LR
-  dev[Developer push] --> GA
-
-  subgraph GA["GitHub Actions"]
-    D[Detect changed services] --> B[Build image<br/>tag v&lt;date&gt;-&lt;sha&gt;]
-    SC[TruffleHog · Trivy fs · Semgrep<br/>→ SARIF] --> B
-    B --> G{Trivy image gate<br/>CRITICAL = fail}
-    G --> SB[CycloneDX SBOM]
-    G --> C[Commit new tag to<br/>values-dev.yaml]
-  end
-
-  G --> ACR[(Azure Container Registry)]
-  C --> Git[(Git: helm-charts/)]
-
-  subgraph AKS["AKS (Terraform)"]
-    Argo[ArgoCD] -->|auto-sync dev<br/>manual prod| App[robot-shop namespace<br/>12 services]
-    App --> KV[Key Vault via<br/>Secrets Store CSI]
-    NP[Ingress NetworkPolicies] -.-> App
-    Ing[NGINX ingress + cert-manager<br/>Let's Encrypt TLS] --> App
-    Mon[kube-prometheus-stack<br/>SLO + service alerts] --> App
-  end
-
-  Git --> Argo
-  ACR --> App
-```
+1. **CI (GitHub Actions)** detects which services changed and builds only those, in a matrix. TruffleHog, Trivy fs and Semgrep report to GitHub code scanning as SARIF.
+2. **Image gate**: Trivy fails the build on fixable CRITICAL vulnerabilities (`ignore-unfixed`); every image gets a CycloneDX SBOM. Images are pushed to ACR with an immutable `v<date>-<sha>` tag.
+3. **Promote by Git**: CI commits the new tag into `helm-charts/robot-shop/values-dev.yaml`. There is no `kubectl` in CI.
+4. **Argo CD** auto-syncs, prunes and self-heals dev; staging auto-syncs without self-heal; prod syncs only when a person triggers it.
+5. **Runtime**: NGINX ingress with cert-manager (Let's Encrypt), NetworkPolicies, secrets mounted from Key Vault through the Secrets Store CSI driver, kube-prometheus-stack with SLO, service and database alerts.
 
 **Terraform layout** (`terraform/`):
 
@@ -54,70 +29,97 @@ flowchart LR
 |---|---|
 | `bootstrap/` | Local state; creates the Azure Storage backend for everything else |
 | `shared/` | Resources shared across environments |
-| `environments/{dev,staging,prod}` | Compose the modules for each environment; dev reads bootstrap/shared through `terraform_remote_state` |
+| `environments/{dev,staging,prod}` | Compose the modules per environment; dev reads bootstrap/shared through `terraform_remote_state` |
 | `modules/` | `aks`, `networking`, `storage` (ACR), `keyvault`, `monitoring`, `databases`, `bastion`, `backend`, `github-federated-identity` |
 
-## 3. Key decisions and trade-offs
+## Key design decisions
 
-- **Build once, promote by Git.** Images get an immutable `v<date>-<sha>` tag. The pipeline commits that tag into `values-dev.yaml`, and ArgoCD deploys it. There is no `kubectl` in CI, and rollback is `git revert`. Trade-off: the pipeline needs write access to the repo.
-- **Only build what changed.** A change-detection action feeds a matrix build, so touching `cart/` rebuilds one image, not twelve.
-- **Graduated security enforcement.** tfsec and Checkov soft-fail on `develop` and block elsewhere. The Trivy image gate uses `ignore-unfixed`, so it fails only on CRITICAL issues you can actually fix. Results go to GitHub code scanning as SARIF, and every image gets an SBOM.
-- **Secrets from Key Vault, not Kubernetes manifests.** Terraform generates random passwords into Key Vault, and pods mount them through the Secrets Store CSI driver. The AKS cluster has the OIDC issuer and Workload Identity enabled.
-- **Restricted pod ingress.** NetworkPolicies in the umbrella chart allow the web tier only from ingress-nginx, and add explicit rules for intra-app traffic and Prometheus scraping. An earlier namespace-wide default-deny caused problem #1 in the [engineering notes](docs/engineering-notes.md).
-- **System vs user node pools.** The system pool runs with `only_critical_addons_enabled`; apps run on a separate autoscaling user pool.
-- **Dev auto-syncs, prod doesn't.** ArgoCD self-heals and prunes in dev. Production requires a manual sync.
-- **Runs on Azure DevOps too.** `azure-pipelines.yml` repeats the Terraform and Helm checks as Azure DevOps stages, with a Checkov report in the Tests tab. An optional plan/apply path signs in through a workload-identity service connection (no stored secret) and applies the saved plan only after the `robot-shop-dev` environment approval. Setup: [docs/azure-devops.md](docs/azure-devops.md).
+Longer write-ups are in [docs/adr/](docs/adr/).
 
-## 4. Known limitations / what I'd do next
+| Decision | Trade-off accepted | Alternative rejected |
+|---|---|---|
+| **Build once, promote by Git** ([ADR 0001](docs/adr/0001-promote-by-git-with-argocd.md)) | CI needs write access to the repo | `kubectl`/`helm upgrade` from CI: no single source of truth, harder rollback |
+| **Auto-sync dev, manual prod** ([ADR 0001](docs/adr/0001-promote-by-git-with-argocd.md)) | Prod changes wait for a person | Auto-sync everywhere |
+| **Trivy gate on fixable CRITICAL only** ([ADR 0002](docs/adr/0002-graduated-security-gates.md)) | HIGH and unfixed CRITICAL pass (reported, not blocked) | Blocking on HIGH: blocks on findings nobody can fix yet |
+| **tfsec/Checkov soft-fail on `develop`, block elsewhere** ([ADR 0002](docs/adr/0002-graduated-security-gates.md)) | Insecure Terraform can land on `develop` | Hard fail everywhere from day one |
+| **Key Vault + Secrets Store CSI** ([ADR 0003](docs/adr/0003-secrets-from-key-vault-csi.md)) | Pods depend on Key Vault at start-up | Kubernetes Secrets in Git (even encrypted with SOPS/Sealed Secrets) |
+| **Change detection + matrix build** | More workflow logic | Rebuilding all 12 images on every push |
+| **System vs user node pools** | Two pools to size | One pool where app pods can starve add-ons |
 
-- **The AKS API server is public** (`authorized_ip_ranges` is empty) and local accounts are enabled. Next: restrict to CI and admin IPs or make the cluster private, and enforce Entra ID auth.
-- **CI authenticates with a service principal secret** (`AZURE_CREDENTIALS`), even though the federated-identity module exists. Next: switch every workflow to OIDC.
-- **`lifecycle.ignore_changes` on the AKS cluster is broad** (network profile, identity, etc.), which can hide drift.
-- **Databases run in-cluster** as single-replica Deployments. For production I'd use Azure Database for MySQL, Cosmos DB (Mongo API) and Azure Cache for Redis. The `databases` module has a start on this.
-- **Only dev was run.** The staging and prod Terraform validate in CI, but the staging and prod Helm values files are unfinished drafts: they contain template expressions, which Helm doesn't evaluate in values files. Next: pass per-environment values from Terraform to ArgoCD as parameters, the way `argocd/monitoring.yaml.tpl` already does.
-- **The deploy pipelines last ran in January 2026**, and their final runs failed at the step that commits the new image tag back to Git. The environment has since been torn down (cost). A credential-free `validate` workflow (every Terraform layer, plus the Helm charts rendered as ArgoCD renders them for dev) runs on every push. The infrastructure pipeline deploys only on push, and only when the repository variable `DEPLOY_ENABLED` is `true`.
-- **Checkov passes with 44 accepted findings.** Of the 100 it reported in October 2026, 55 are fixed. These include expiry dates and content types on every Key Vault secret, purge protection, the ACR admin user off, SSH limited to the Bastion subnet, storage hardening, and an NSG on every subnet. One more finding went with a `release/*` federated credential that could never match, because Entra ID has no wildcards. The other 44 are suppressed in the Terraform, each with a `#checkov:skip` reason. Most are Premium-SKU features (ACR, Redis), customer-managed keys, or the private-networking items above, which need self-hosted runners first. List them with `grep -rn checkov:skip terraform`.
-- **No explicit default-deny policy is in the chart today.** Only the selected pods are restricted. Next: add default-deny ingress and egress, with an egress allow-list (DNS, Stripe, Key Vault).
-- **The cart image is still on Node 14**, so the base images need a refresh.
+`azure-pipelines.yml` repeats the Terraform and Helm checks as Azure DevOps stages; an optional plan/apply path uses a workload-identity service connection and applies the saved plan only after the `robot-shop-dev` environment approval. Setup: [docs/azure-devops.md](docs/azure-devops.md).
 
-## 5. Evidence
+## Security model
 
-- **[Engineering notes](docs/engineering-notes.md):** six real problems and fixes:
-  - A NetworkPolicy silently blocking Prometheus
-  - A Helm values override breaking a DaemonSet
-  - ArgoCD pruning an ingress
-  - MongoDB OOM
-  - 16 critical CVEs cleared from the cart image
-  - A failing Checkov gate that hid four more problems
-- **Pipelines:** `.github/workflows/build-and-push.yml`, `infrastructure.yml`, `security-scan.yml`, `pr-validation.yml`, `validate.yml`; Azure DevOps: `azure-pipelines.yml`, `.azure-pipelines/`
-- **Policy as code:** `checkov -d terraform --framework terraform` reports 0 failed. Each accepted finding has its reason next to it: `grep -rn checkov:skip terraform`
-- **GitOps:** `argocd/`, `helm-charts/robot-shop/values-*.yaml` (image tags are committed by CI)
-- **Alerting:** `helm-charts/monitoring/templates/*-alerts.yaml` (SLO, service and database alerts), Grafana dashboards in `helm-charts/monitoring/dashboards/`
+- **Supply chain**: secret scanning (TruffleHog), SAST (Semgrep), filesystem and image scanning (Trivy), SBOM per image, results in GitHub code scanning.
+- **Infrastructure policy**: Checkov reports 0 failed; 55 of the 100 findings reported in October 2026 were fixed and 44 are suppressed in code, each with a `#checkov:skip` reason (`grep -rn checkov:skip terraform`).
+- **Secrets**: generated by Terraform into Key Vault (expiry dates and content types set, purge protection on), mounted by the CSI driver; none in manifests. AKS has the OIDC issuer and Workload Identity enabled.
+- **Network**: NetworkPolicies allow the web tier only from ingress-nginx, with explicit rules for intra-app traffic and Prometheus scraping. SSH is limited to the Bastion subnet; every subnet has an NSG; the ACR admin user is off.
+- **Known gaps** (below): public API server, service-principal secret in CI, no default-deny policy.
 
-## 6. Run it yourself
+## Failure modes and how they're handled
 
-Prerequisites: Azure subscription, Azure CLI, Terraform ≥ 1.5, kubectl, Helm.
+| Failure | What happens |
+|---|---|
+| Bad release reaches dev | `git revert` the tag commit; Argo CD syncs the previous image. |
+| Someone edits the cluster by hand | Dev: Argo CD self-heals back to Git. Staging and prod: shows as OutOfSync until a person syncs. |
+| Fixable CRITICAL CVE in an image | The Trivy gate fails the build; nothing is pushed or committed. |
+| Service breaching its SLO | Prometheus SLO and service alerts in `helm-charts/monitoring/templates/*-alerts.yaml`. |
+| NetworkPolicy blocks monitoring | Happened (namespace-wide default-deny blocked Prometheus); see [engineering notes](docs/engineering-notes.md) #1. |
+| Argo CD prunes something it shouldn't | Happened with an ingress; fix and cause in the engineering notes. |
+| MongoDB OOMKilled after a version bump | Happened; memory request/limit raised to 256Mi/512Mi, see the engineering notes. |
+| Deploy pipeline can't push the tag commit | The final deploy runs in January 2026 failed at this step; deploys only run when `DEPLOY_ENABLED` is `true`. |
+
+## Run it in 5 minutes
+
+The static checks need no Azure account (this is what the `validate` workflow runs):
 
 ```bash
-# 1. Remote state
-cd terraform/bootstrap && terraform init && terraform apply
+cd terraform && terraform fmt -check -recursive
+for d in bootstrap shared environments/dev environments/staging environments/prod; do
+  (cd $d && terraform init -backend=false -input=false >/dev/null && terraform validate); done
+cd ../helm-charts && helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm dependency build robot-shop && helm lint robot-shop -f robot-shop/values-dev.yaml
+```
 
-# 2. Dev environment
-cd ../environments/dev
-cp terraform.tfvars.example terraform.tfvars   # edit values
+To deploy dev (Azure subscription, Azure CLI, Terraform ≥ 1.5, kubectl, Helm; creates billable resources):
+
+```bash
+cd terraform/bootstrap && terraform init && terraform apply
+cd ../environments/dev && cp terraform.tfvars.example terraform.tfvars   # edit values
 terraform init -backend-config="storage_account_name=<from bootstrap output>" \
                -backend-config="container_name=tfstate" \
                -backend-config="key=dev/terraform.tfstate" \
                -backend-config="resource_group_name=robot-shop-tfstate-rg"
 terraform apply -var="backend_storage_account_name=<from bootstrap output>"
-
-# 3. Cluster access + ArgoCD app
 az aks get-credentials -g robot-shop-dev-rg -n robot-shop-dev-aks
 kubectl apply -f argocd/robot-shop-dev.yaml
 ```
 
-**Cost:** the dev environment (Standard-tier AKS, 1–2 × D2s_v3 nodes, Basic ACR, Log Analytics) runs at roughly **$150–250/month** in East US. Most of that is the node VMs and the AKS Standard tier; Free tier plus a single node brings it well under $100. **Run `terraform destroy` when you're done.**
+**Cost:** dev (Standard-tier AKS, 1–2 × D2s_v3 nodes, Basic ACR, Log Analytics) is roughly **$150–250/month** in East US; Free tier plus a single node brings it well under $100. Run `terraform destroy` when you're done.
+
+## What I'd do next in production
+
+- **Private API server**: `authorized_ip_ranges` is empty and local accounts are enabled. Restrict to CI and admin IPs or go private, and enforce Entra ID auth.
+- **OIDC in CI**: workflows still use a service-principal secret (`AZURE_CREDENTIALS`) although the federated-identity module exists.
+- **Narrow `lifecycle.ignore_changes`** on the AKS cluster (network profile, identity): it can hide drift.
+- **Managed databases**: MySQL, MongoDB and Redis run in-cluster as single replicas. Use Azure Database for MySQL, Cosmos DB (Mongo API) and Azure Cache for Redis; the `databases` module is a start.
+- **Finish staging and prod**: their Terraform validates in CI, but the Helm values files are drafts containing template expressions, which Helm doesn't evaluate in values files. Pass per-environment values from Terraform to Argo CD as parameters, as `argocd/monitoring.yaml.tpl` already does.
+- **Default-deny** ingress and egress, with an egress allow-list (DNS, Stripe, Key Vault).
+- **Clear the remaining 44 Checkov suppressions**: mostly Premium SKUs, customer-managed keys and private networking that needs self-hosted runners.
+- **Base images**: the cart image is still on Node 14.
+
+## Layout
+
+```
+terraform/                  bootstrap, shared, environments/{dev,staging,prod}, modules/
+helm-charts/                umbrella chart (robot-shop), per-service charts, monitoring chart + dashboards
+argocd/, argocd-apps/       Argo CD applications per environment
+.github/workflows/          build-and-push, infrastructure, security-scan, pr-validation, validate
+azure-pipelines.yml         Azure DevOps equivalent
+cart/ catalogue/ … web/     upstream Robot Shop services (Instana, Apache-2.0)
+docs/                       architecture, ADRs, engineering notes, Azure DevOps setup
+```
 
 ---
 
-**Abdihakim Said**, AWS Solutions Architect Associate · CKA. I build Kubernetes platforms, GitOps delivery and DevSecOps pipelines. Contact details are on my [GitHub profile](https://github.com/abdihakim-said).
+Built by **Abdihakim Said** (AWS Solutions Architect Associate · CKA) · [HumanLayer AI](https://humanlayer.uk). Application code © Instana, Apache-2.0.

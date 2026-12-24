@@ -68,3 +68,4 @@ terraform.tfstate*
 *.md
 !README.md
 !docs/engineering-notes.md
+!docs/adr/*.md
